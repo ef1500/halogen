@@ -1,0 +1,10 @@
+==================== popcnt32 / xc7a100tcsg324-1 ====================
+Constrained period T : 4.000 ns (250.0 MHz)
+WNS (setup)          : 1.448 ns
+WHS (hold)           : 0.120 ns
+Critical path        : lvl[3].node[1].reg/q_i_reg[2]/C -> lvl[4].node[0].reg/q_i_reg[3]/D
+  requirement 4.000 ns, slack 1.448 ns, data path 2.549 ns
+Min period P_min     : 2.552 ns
+fmax                 : 391.8 MHz
+=========================================================
+Re-timed at P_min    : WNS 0.000 ns

@@ -1,0 +1,10 @@
+==================== clmul32 / xc7a100tcsg324-1 ====================
+Constrained period T : 4.000 ns (250.0 MHz)
+WNS (setup)          : 2.425 ns
+WHS (hold)           : 0.037 ns
+Critical path        : upper[2].nodes[2].edge.node_reg/q_i_reg[33]/C -> upper[3].nodes[1].edge.node_reg/q_i_reg[33]/D
+  requirement 4.000 ns, slack 2.425 ns, data path 1.520 ns
+Min period P_min     : 1.575 ns
+fmax                 : 634.9 MHz
+=========================================================
+Re-timed at P_min    : WNS 0.000 ns

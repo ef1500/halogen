@@ -1,0 +1,13 @@
+==================== mul32 / xc7a100tcsg324-1 ====================
+Constrained period T : 4.000 ns (250.0 MHz)
+WNS (setup)          : 2.010 ns
+WHS (hold)           : -0.024 ns
+WHS reg->reg         : 0.097 ns
+Critical path        : dly[2].rbh/q_i_reg[0]/C -> dsps[3].dsp/B[0]
+  requirement 4.000 ns, slack 2.010 ns, data path 1.283 ns
+Min period P_min     : 1.990 ns
+fmax (paths)         : 502.5 MHz
+Cell min period      : 2.154 ns (DSP48E1/CLK)
+fmax (unit)          : 464.3 MHz
+=========================================================
+Re-timed at P_min    : WNS 0.000 ns

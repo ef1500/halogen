@@ -1,0 +1,24 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Mon Dec 14 14:09:19 2026
+| Host         : frieren running 64-bit Ubuntu 26.04.1 LTS
+| Command      : report_pulse_width -file out/pulse_width.rpt
+| Design       : mul32
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Pulse Width Report
+
+Clock Name:         clk
+Waveform(ns):       { 0.000 2.000 }
+Period(ns):         4.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     DSP48E1/CLK  n/a            2.154         4.000       1.846      DSP48_X1Y36   dsps[1].dsp/CLK
+Low Pulse Width   Slow    FDRE/C       n/a            0.500         2.000       1.500      SLICE_X56Y92  dly[1].rah/q_i_reg[0]/C
+High Pulse Width  Slow    FDRE/C       n/a            0.500         2.000       1.500      SLICE_X56Y92  dly[1].rah/q_i_reg[0]/C
+

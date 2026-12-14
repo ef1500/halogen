@@ -1,0 +1,955 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec 13 11:44:13 2026
+| Host         : frieren running 64-bit Ubuntu 26.04.1 LTS
+| Command      : report_timing -setup -max_paths 20 -nworst 1 -file out/critical_paths.rpt
+| Design       : clmul32
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.519ns  (required time - arrival time)
+  Source:                 upper[4].nodes[0].edge.node_reg/q_i_reg[41]/C
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[5].nodes[0].edge.node_reg/q_i_reg[41]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk rise@4.000ns - clk fall@2.000ns)
+  Data Path Delay:        1.426ns  (logic 0.779ns (54.643%)  route 0.647ns (45.357%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 4.924 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.973ns = ( 2.973 - 2.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.973     2.973    upper[4].nodes[0].edge.node_reg/CLK
+    SLICE_X38Y111        FDRE                                         r  upper[4].nodes[0].edge.node_reg/q_i_reg[41]/C  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y111        FDRE (Prop_fdre_C_Q)         0.484     3.457 r  upper[4].nodes[0].edge.node_reg/q_i_reg[41]/Q
+                         net (fo=1, routed)           0.647     4.104    upper[4].nodes[1].edge.node_reg/Q[25]
+    SLICE_X39Y111        LUT2 (Prop_lut2_I1_O)        0.295     4.399 r  upper[4].nodes[1].edge.node_reg/q_i[41]_i_1/O
+                         net (fo=1, routed)           0.000     4.399    upper[5].nodes[0].edge.node_reg/D[41]
+    SLICE_X39Y111        FDRE                                         r  upper[5].nodes[0].edge.node_reg/q_i_reg[41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        4.000     4.000 r  <hidden>
+                                                      0.000     4.000 r  clk
+                         net (fo=1120, unset)         0.924     4.924    upper[5].nodes[0].edge.node_reg/clk
+    SLICE_X39Y111        FDRE                                         r  upper[5].nodes[0].edge.node_reg/q_i_reg[41]/C
+                         clock pessimism              0.000     4.924    <hidden>
+                         clock uncertainty           -0.035     4.889    <hidden>
+    SLICE_X39Y111        FDRE (Setup_fdre_C_D)        0.029     4.918    upper[5].nodes[0].edge.node_reg/q_i_reg[41]
+  -------------------------------------------------------------------
+                         required time                          4.918    <hidden>
+                         arrival time                          -4.399    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.519    <hidden>
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 xorpressors[0].pipereg/q_i_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[0].edge.node_reg/q_i_reg[18]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.425ns  (logic 0.773ns (54.260%)  route 0.652ns (45.740%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[0].pipereg/clk
+    SLICE_X38Y94         FDRE                                         r  xorpressors[0].pipereg/q_i_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y94         FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[0].pipereg/q_i_reg[18]/Q
+                         net (fo=1, routed)           0.652     2.103    xorpressors[1].pipereg/Q[16]
+    SLICE_X39Y94         LUT2 (Prop_lut2_I1_O)        0.295     2.398 r  xorpressors[1].pipereg/q_i[18]_i_1/O
+                         net (fo=1, routed)           0.000     2.398    upper[2].nodes[0].edge.node_reg/D[18]
+    SLICE_X39Y94         FDRE                                         r  upper[2].nodes[0].edge.node_reg/q_i_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[0].edge.node_reg/CLK
+    SLICE_X39Y94         FDRE                                         r  upper[2].nodes[0].edge.node_reg/q_i_reg[18]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X39Y94         FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[0].edge.node_reg/q_i_reg[18]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.398    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.525    <hidden>
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 xorpressors[2].pipereg/q_i_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[1].edge.node_reg/q_i_reg[12]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.425ns  (logic 0.773ns (54.260%)  route 0.652ns (45.740%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[2].pipereg/clk
+    SLICE_X34Y97         FDRE                                         r  xorpressors[2].pipereg/q_i_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y97         FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[2].pipereg/q_i_reg[12]/Q
+                         net (fo=1, routed)           0.652     2.103    xorpressors[3].pipereg/Q[10]
+    SLICE_X35Y97         LUT2 (Prop_lut2_I1_O)        0.295     2.398 r  xorpressors[3].pipereg/q_i[12]_i_1__0/O
+                         net (fo=1, routed)           0.000     2.398    upper[2].nodes[1].edge.node_reg/q_i_reg[34]_0[12]
+    SLICE_X35Y97         FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[1].edge.node_reg/CLK
+    SLICE_X35Y97         FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[12]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X35Y97         FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[1].edge.node_reg/q_i_reg[12]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.398    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.525    <hidden>
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 xorpressors[5].pipereg/q_i_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[2].edge.node_reg/q_i_reg[10]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.425ns  (logic 0.773ns (54.260%)  route 0.652ns (45.740%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[5].pipereg/clk
+    SLICE_X42Y95         FDRE                                         r  xorpressors[5].pipereg/q_i_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y95         FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[5].pipereg/q_i_reg[8]/Q
+                         net (fo=1, routed)           0.652     2.103    xorpressors[5].pipereg/q_i_reg_n_0_[8]
+    SLICE_X43Y95         LUT2 (Prop_lut2_I0_O)        0.295     2.398 r  xorpressors[5].pipereg/q_i[10]_i_1__1/O
+                         net (fo=1, routed)           0.000     2.398    upper[2].nodes[2].edge.node_reg/D[10]
+    SLICE_X43Y95         FDRE                                         r  upper[2].nodes[2].edge.node_reg/q_i_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[2].edge.node_reg/CLK
+    SLICE_X43Y95         FDRE                                         r  upper[2].nodes[2].edge.node_reg/q_i_reg[10]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X43Y95         FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[2].edge.node_reg/q_i_reg[10]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.398    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.525    <hidden>
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 xorpressors[11].pipereg/q_i_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[5].edge.node_reg/q_i_reg[16]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.425ns  (logic 0.773ns (54.260%)  route 0.652ns (45.740%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[11].pipereg/clk
+    SLICE_X46Y110        FDRE                                         r  xorpressors[11].pipereg/q_i_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y110        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[11].pipereg/q_i_reg[14]/Q
+                         net (fo=1, routed)           0.652     2.103    xorpressors[11].pipereg/q_i_reg_n_0_[14]
+    SLICE_X47Y110        LUT2 (Prop_lut2_I0_O)        0.295     2.398 r  xorpressors[11].pipereg/q_i[16]_i_1__4/O
+                         net (fo=1, routed)           0.000     2.398    upper[2].nodes[5].edge.node_reg/q_i_reg[34]_0[16]
+    SLICE_X47Y110        FDRE                                         r  upper[2].nodes[5].edge.node_reg/q_i_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[5].edge.node_reg/CLK
+    SLICE_X47Y110        FDRE                                         r  upper[2].nodes[5].edge.node_reg/q_i_reg[16]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X47Y110        FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[5].edge.node_reg/q_i_reg[16]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.398    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.525    <hidden>
+
+Slack (MET) :             0.525ns  (required time - arrival time)
+  Source:                 xorpressors[12].pipereg/q_i_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[6].edge.node_reg/q_i_reg[8]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.425ns  (logic 0.773ns (54.260%)  route 0.652ns (45.740%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[12].pipereg/clk
+    SLICE_X34Y103        FDRE                                         r  xorpressors[12].pipereg/q_i_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y103        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[12].pipereg/q_i_reg[8]/Q
+                         net (fo=1, routed)           0.652     2.103    xorpressors[13].pipereg/Q[6]
+    SLICE_X35Y103        LUT2 (Prop_lut2_I1_O)        0.295     2.398 r  xorpressors[13].pipereg/q_i[8]_i_1__5/O
+                         net (fo=1, routed)           0.000     2.398    upper[2].nodes[6].edge.node_reg/D[8]
+    SLICE_X35Y103        FDRE                                         r  upper[2].nodes[6].edge.node_reg/q_i_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[6].edge.node_reg/CLK
+    SLICE_X35Y103        FDRE                                         r  upper[2].nodes[6].edge.node_reg/q_i_reg[8]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X35Y103        FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[6].edge.node_reg/q_i_reg[8]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.398    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.525    <hidden>
+
+Slack (MET) :             0.528ns  (required time - arrival time)
+  Source:                 xorpressors[2].pipereg/q_i_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[1].edge.node_reg/q_i_reg[31]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.420ns  (logic 0.773ns (54.451%)  route 0.647ns (45.549%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[2].pipereg/clk
+    SLICE_X42Y108        FDRE                                         r  xorpressors[2].pipereg/q_i_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y108        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[2].pipereg/q_i_reg[31]/Q
+                         net (fo=1, routed)           0.647     2.098    xorpressors[3].pipereg/Q[29]
+    SLICE_X43Y108        LUT2 (Prop_lut2_I1_O)        0.295     2.393 r  xorpressors[3].pipereg/q_i[31]_i_1__0/O
+                         net (fo=1, routed)           0.000     2.393    upper[2].nodes[1].edge.node_reg/q_i_reg[34]_0[31]
+    SLICE_X43Y108        FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[1].edge.node_reg/CLK
+    SLICE_X43Y108        FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[31]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X43Y108        FDRE (Setup_fdre_C_D)        0.032     2.921    upper[2].nodes[1].edge.node_reg/q_i_reg[31]
+  -------------------------------------------------------------------
+                         required time                          2.921    <hidden>
+                         arrival time                          -2.393    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.528    <hidden>
+
+Slack (MET) :             0.528ns  (required time - arrival time)
+  Source:                 xorpressors[13].pipereg/q_i_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[6].edge.node_reg/q_i_reg[28]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.420ns  (logic 0.773ns (54.451%)  route 0.647ns (45.549%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[13].pipereg/clk
+    SLICE_X30Y109        FDRE                                         r  xorpressors[13].pipereg/q_i_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y109        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[13].pipereg/q_i_reg[26]/Q
+                         net (fo=1, routed)           0.647     2.098    xorpressors[13].pipereg/q_i_reg_n_0_[26]
+    SLICE_X31Y109        LUT2 (Prop_lut2_I0_O)        0.295     2.393 r  xorpressors[13].pipereg/q_i[28]_i_1__5/O
+                         net (fo=1, routed)           0.000     2.393    upper[2].nodes[6].edge.node_reg/D[28]
+    SLICE_X31Y109        FDRE                                         r  upper[2].nodes[6].edge.node_reg/q_i_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[6].edge.node_reg/CLK
+    SLICE_X31Y109        FDRE                                         r  upper[2].nodes[6].edge.node_reg/q_i_reg[28]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X31Y109        FDRE (Setup_fdre_C_D)        0.032     2.921    upper[2].nodes[6].edge.node_reg/q_i_reg[28]
+  -------------------------------------------------------------------
+                         required time                          2.921    <hidden>
+                         arrival time                          -2.393    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.528    <hidden>
+
+Slack (MET) :             0.528ns  (required time - arrival time)
+  Source:                 xorpressors[14].pipereg/q_i_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[7].edge.node_reg/q_i_reg[8]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.420ns  (logic 0.773ns (54.451%)  route 0.647ns (45.549%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[14].pipereg/clk
+    SLICE_X50Y109        FDRE                                         r  xorpressors[14].pipereg/q_i_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y109        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[14].pipereg/q_i_reg[8]/Q
+                         net (fo=1, routed)           0.647     2.098    xorpressors[15].pipereg/Q[6]
+    SLICE_X51Y109        LUT2 (Prop_lut2_I1_O)        0.295     2.393 r  xorpressors[15].pipereg/q_i[8]_i_1__6/O
+                         net (fo=1, routed)           0.000     2.393    upper[2].nodes[7].edge.node_reg/q_i_reg[34]_0[8]
+    SLICE_X51Y109        FDRE                                         r  upper[2].nodes[7].edge.node_reg/q_i_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[7].edge.node_reg/CLK
+    SLICE_X51Y109        FDRE                                         r  upper[2].nodes[7].edge.node_reg/q_i_reg[8]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X51Y109        FDRE (Setup_fdre_C_D)        0.032     2.921    upper[2].nodes[7].edge.node_reg/q_i_reg[8]
+  -------------------------------------------------------------------
+                         required time                          2.921    <hidden>
+                         arrival time                          -2.393    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.528    <hidden>
+
+Slack (MET) :             0.528ns  (required time - arrival time)
+  Source:                 upper[3].nodes[0].edge.node_reg/q_i_reg[38]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[4].nodes[0].edge.node_reg/q_i_reg[38]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.420ns  (logic 0.773ns (54.451%)  route 0.647ns (45.549%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    upper[3].nodes[0].edge.node_reg/clk
+    SLICE_X42Y113        FDRE                                         r  upper[3].nodes[0].edge.node_reg/q_i_reg[38]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y113        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  upper[3].nodes[0].edge.node_reg/q_i_reg[38]/Q
+                         net (fo=1, routed)           0.647     2.098    upper[3].nodes[1].edge.node_reg/Q[30]
+    SLICE_X43Y113        LUT2 (Prop_lut2_I1_O)        0.295     2.393 r  upper[3].nodes[1].edge.node_reg/q_i[38]_i_1__0/O
+                         net (fo=1, routed)           0.000     2.393    upper[4].nodes[0].edge.node_reg/D[38]
+    SLICE_X43Y113        FDRE                                         r  upper[4].nodes[0].edge.node_reg/q_i_reg[38]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[4].nodes[0].edge.node_reg/CLK
+    SLICE_X43Y113        FDRE                                         r  upper[4].nodes[0].edge.node_reg/q_i_reg[38]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X43Y113        FDRE (Setup_fdre_C_D)        0.032     2.921    upper[4].nodes[0].edge.node_reg/q_i_reg[38]
+  -------------------------------------------------------------------
+                         required time                          2.921    <hidden>
+                         arrival time                          -2.393    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.528    <hidden>
+
+Slack (MET) :             0.530ns  (required time - arrival time)
+  Source:                 xorpressors[9].pipereg/q_i_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[4].edge.node_reg/q_i_reg[30]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.420ns  (logic 0.776ns (54.654%)  route 0.644ns (45.346%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[9].pipereg/clk
+    SLICE_X30Y113        FDRE                                         r  xorpressors[9].pipereg/q_i_reg[28]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y113        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[9].pipereg/q_i_reg[28]/Q
+                         net (fo=1, routed)           0.644     2.095    xorpressors[9].pipereg/q_i_reg_n_0_[28]
+    SLICE_X31Y113        LUT2 (Prop_lut2_I0_O)        0.298     2.393 r  xorpressors[9].pipereg/q_i[30]_i_1__3/O
+                         net (fo=1, routed)           0.000     2.393    upper[2].nodes[4].edge.node_reg/D[30]
+    SLICE_X31Y113        FDRE                                         r  upper[2].nodes[4].edge.node_reg/q_i_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[4].edge.node_reg/CLK
+    SLICE_X31Y113        FDRE                                         r  upper[2].nodes[4].edge.node_reg/q_i_reg[30]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X31Y113        FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[4].edge.node_reg/q_i_reg[30]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.393    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.530    <hidden>
+
+Slack (MET) :             0.530ns  (required time - arrival time)
+  Source:                 xorpressors[14].pipereg/q_i_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[7].edge.node_reg/q_i_reg[2]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.420ns  (logic 0.776ns (54.654%)  route 0.644ns (45.346%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[14].pipereg/clk
+    SLICE_X42Y102        FDRE                                         r  xorpressors[14].pipereg/q_i_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y102        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[14].pipereg/q_i_reg[2]/Q
+                         net (fo=1, routed)           0.644     2.095    xorpressors[15].pipereg/Q[0]
+    SLICE_X43Y102        LUT2 (Prop_lut2_I1_O)        0.298     2.393 r  xorpressors[15].pipereg/q_i[2]_i_1__6/O
+                         net (fo=1, routed)           0.000     2.393    upper[2].nodes[7].edge.node_reg/q_i_reg[34]_0[2]
+    SLICE_X43Y102        FDRE                                         r  upper[2].nodes[7].edge.node_reg/q_i_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[7].edge.node_reg/CLK
+    SLICE_X43Y102        FDRE                                         r  upper[2].nodes[7].edge.node_reg/q_i_reg[2]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X43Y102        FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[7].edge.node_reg/q_i_reg[2]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.393    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.530    <hidden>
+
+Slack (MET) :             0.536ns  (required time - arrival time)
+  Source:                 xorpressors[5].pipereg/q_i_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[2].edge.node_reg/q_i_reg[22]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.415ns  (logic 0.776ns (54.847%)  route 0.639ns (45.153%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[5].pipereg/clk
+    SLICE_X42Y103        FDRE                                         r  xorpressors[5].pipereg/q_i_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y103        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[5].pipereg/q_i_reg[20]/Q
+                         net (fo=1, routed)           0.639     2.090    xorpressors[5].pipereg/q_i_reg_n_0_[20]
+    SLICE_X43Y103        LUT2 (Prop_lut2_I0_O)        0.298     2.388 r  xorpressors[5].pipereg/q_i[22]_i_1__1/O
+                         net (fo=1, routed)           0.000     2.388    upper[2].nodes[2].edge.node_reg/D[22]
+    SLICE_X43Y103        FDRE                                         r  upper[2].nodes[2].edge.node_reg/q_i_reg[22]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[2].edge.node_reg/CLK
+    SLICE_X43Y103        FDRE                                         r  upper[2].nodes[2].edge.node_reg/q_i_reg[22]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X43Y103        FDRE (Setup_fdre_C_D)        0.035     2.924    upper[2].nodes[2].edge.node_reg/q_i_reg[22]
+  -------------------------------------------------------------------
+                         required time                          2.924    <hidden>
+                         arrival time                          -2.388    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.536    <hidden>
+
+Slack (MET) :             0.536ns  (required time - arrival time)
+  Source:                 xorpressors[8].pipereg/q_i_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[4].edge.node_reg/q_i_reg[26]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.415ns  (logic 0.776ns (54.847%)  route 0.639ns (45.153%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[8].pipereg/clk
+    SLICE_X38Y110        FDRE                                         r  xorpressors[8].pipereg/q_i_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y110        FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[8].pipereg/q_i_reg[26]/Q
+                         net (fo=1, routed)           0.639     2.090    xorpressors[9].pipereg/Q[24]
+    SLICE_X39Y110        LUT2 (Prop_lut2_I1_O)        0.298     2.388 r  xorpressors[9].pipereg/q_i[26]_i_1__3/O
+                         net (fo=1, routed)           0.000     2.388    upper[2].nodes[4].edge.node_reg/D[26]
+    SLICE_X39Y110        FDRE                                         r  upper[2].nodes[4].edge.node_reg/q_i_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[4].edge.node_reg/CLK
+    SLICE_X39Y110        FDRE                                         r  upper[2].nodes[4].edge.node_reg/q_i_reg[26]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X39Y110        FDRE (Setup_fdre_C_D)        0.035     2.924    upper[2].nodes[4].edge.node_reg/q_i_reg[26]
+  -------------------------------------------------------------------
+                         required time                          2.924    <hidden>
+                         arrival time                          -2.388    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.536    <hidden>
+
+Slack (MET) :             0.561ns  (required time - arrival time)
+  Source:                 upper[4].nodes[0].edge.node_reg/q_i_reg[3]/C
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[5].nodes[0].edge.node_reg/q_i_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk rise@4.000ns - clk fall@2.000ns)
+  Data Path Delay:        1.103ns  (logic 0.484ns (43.881%)  route 0.619ns (56.119%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 4.924 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.973ns = ( 2.973 - 2.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.973     2.973    upper[4].nodes[0].edge.node_reg/CLK
+    SLICE_X38Y102        FDRE                                         r  upper[4].nodes[0].edge.node_reg/q_i_reg[3]/C  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y102        FDRE (Prop_fdre_C_Q)         0.484     3.457 r  upper[4].nodes[0].edge.node_reg/q_i_reg[3]/Q
+                         net (fo=1, routed)           0.619     4.076    upper[5].nodes[0].edge.node_reg/D[3]
+    SLICE_X39Y102        FDRE                                         r  upper[5].nodes[0].edge.node_reg/q_i_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        4.000     4.000 r  <hidden>
+                                                      0.000     4.000 r  clk
+                         net (fo=1120, unset)         0.924     4.924    upper[5].nodes[0].edge.node_reg/clk
+    SLICE_X39Y102        FDRE                                         r  upper[5].nodes[0].edge.node_reg/q_i_reg[3]/C
+                         clock pessimism              0.000     4.924    <hidden>
+                         clock uncertainty           -0.035     4.889    <hidden>
+    SLICE_X39Y102        FDRE (Setup_fdre_C_D)       -0.252     4.637    upper[5].nodes[0].edge.node_reg/q_i_reg[3]
+  -------------------------------------------------------------------
+                         required time                          4.637    <hidden>
+                         arrival time                          -4.076    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.561    <hidden>
+
+Slack (MET) :             0.573ns  (required time - arrival time)
+  Source:                 xorpressors[0].pipereg/q_i_reg[24]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[0].edge.node_reg/q_i_reg[24]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.375ns  (logic 0.773ns (56.202%)  route 0.602ns (43.798%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[0].pipereg/clk
+    SLICE_X42Y99         FDRE                                         r  xorpressors[0].pipereg/q_i_reg[24]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y99         FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[0].pipereg/q_i_reg[24]/Q
+                         net (fo=1, routed)           0.602     2.053    xorpressors[1].pipereg/Q[22]
+    SLICE_X41Y99         LUT2 (Prop_lut2_I1_O)        0.295     2.348 r  xorpressors[1].pipereg/q_i[24]_i_1/O
+                         net (fo=1, routed)           0.000     2.348    upper[2].nodes[0].edge.node_reg/D[24]
+    SLICE_X41Y99         FDRE                                         r  upper[2].nodes[0].edge.node_reg/q_i_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[0].edge.node_reg/CLK
+    SLICE_X41Y99         FDRE                                         r  upper[2].nodes[0].edge.node_reg/q_i_reg[24]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X41Y99         FDRE (Setup_fdre_C_D)        0.032     2.921    upper[2].nodes[0].edge.node_reg/q_i_reg[24]
+  -------------------------------------------------------------------
+                         required time                          2.921    <hidden>
+                         arrival time                          -2.348    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.573    <hidden>
+
+Slack (MET) :             0.577ns  (required time - arrival time)
+  Source:                 upper[2].nodes[4].edge.node_reg/q_i_reg[33]/C
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[3].nodes[2].edge.node_reg/q_i_reg[33]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk rise@4.000ns - clk fall@2.000ns)
+  Data Path Delay:        1.368ns  (logic 0.721ns (52.713%)  route 0.647ns (47.287%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 4.924 - 4.000 ) 
+    Source Clock Delay      (SCD):    0.973ns = ( 2.973 - 2.000 ) 
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.973     2.973    upper[2].nodes[4].edge.node_reg/CLK
+    SLICE_X32Y110        FDRE                                         r  upper[2].nodes[4].edge.node_reg/q_i_reg[33]/C  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y110        FDRE (Prop_fdre_C_Q)         0.422     3.395 r  upper[2].nodes[4].edge.node_reg/q_i_reg[33]/Q
+                         net (fo=1, routed)           0.647     4.042    upper[2].nodes[5].edge.node_reg/Q[29]
+    SLICE_X33Y110        LUT2 (Prop_lut2_I1_O)        0.299     4.341 r  upper[2].nodes[5].edge.node_reg/q_i[33]_i_1__1/O
+                         net (fo=1, routed)           0.000     4.341    upper[3].nodes[2].edge.node_reg/D[33]
+    SLICE_X33Y110        FDRE                                         r  upper[3].nodes[2].edge.node_reg/q_i_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        4.000     4.000 r  <hidden>
+                                                      0.000     4.000 r  clk
+                         net (fo=1120, unset)         0.924     4.924    upper[3].nodes[2].edge.node_reg/clk
+    SLICE_X33Y110        FDRE                                         r  upper[3].nodes[2].edge.node_reg/q_i_reg[33]/C
+                         clock pessimism              0.000     4.924    <hidden>
+                         clock uncertainty           -0.035     4.889    <hidden>
+    SLICE_X33Y110        FDRE (Setup_fdre_C_D)        0.029     4.918    upper[3].nodes[2].edge.node_reg/q_i_reg[33]
+  -------------------------------------------------------------------
+                         required time                          4.918    <hidden>
+                         arrival time                          -4.341    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.577    <hidden>
+
+Slack (MET) :             0.580ns  (required time - arrival time)
+  Source:                 xorpressors[2].pipereg/q_i_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[1].edge.node_reg/q_i_reg[9]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.370ns  (logic 0.718ns (52.417%)  route 0.652ns (47.583%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[2].pipereg/clk
+    SLICE_X44Y97         FDRE                                         r  xorpressors[2].pipereg/q_i_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y97         FDRE (Prop_fdre_C_Q)         0.419     1.392 r  xorpressors[2].pipereg/q_i_reg[9]/Q
+                         net (fo=1, routed)           0.652     2.044    xorpressors[3].pipereg/Q[7]
+    SLICE_X45Y97         LUT2 (Prop_lut2_I1_O)        0.299     2.343 r  xorpressors[3].pipereg/q_i[9]_i_1__0/O
+                         net (fo=1, routed)           0.000     2.343    upper[2].nodes[1].edge.node_reg/q_i_reg[34]_0[9]
+    SLICE_X45Y97         FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[1].edge.node_reg/CLK
+    SLICE_X45Y97         FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[9]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X45Y97         FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[1].edge.node_reg/q_i_reg[9]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.343    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.580    <hidden>
+
+Slack (MET) :             0.583ns  (required time - arrival time)
+  Source:                 upper[3].nodes[1].edge.node_reg/q_i_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[4].nodes[0].edge.node_reg/q_i_reg[11]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.365ns  (logic 0.718ns (52.609%)  route 0.647ns (47.391%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    upper[3].nodes[1].edge.node_reg/clk
+    SLICE_X48Y99         FDRE                                         r  upper[3].nodes[1].edge.node_reg/q_i_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y99         FDRE (Prop_fdre_C_Q)         0.419     1.392 r  upper[3].nodes[1].edge.node_reg/q_i_reg[3]/Q
+                         net (fo=1, routed)           0.647     2.039    upper[3].nodes[1].edge.node_reg/q_i_reg_n_0_[3]
+    SLICE_X49Y99         LUT2 (Prop_lut2_I0_O)        0.299     2.338 r  upper[3].nodes[1].edge.node_reg/q_i[11]_i_1__11/O
+                         net (fo=1, routed)           0.000     2.338    upper[4].nodes[0].edge.node_reg/D[11]
+    SLICE_X49Y99         FDRE                                         r  upper[4].nodes[0].edge.node_reg/q_i_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[4].nodes[0].edge.node_reg/CLK
+    SLICE_X49Y99         FDRE                                         r  upper[4].nodes[0].edge.node_reg/q_i_reg[11]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X49Y99         FDRE (Setup_fdre_C_D)        0.032     2.921    upper[4].nodes[0].edge.node_reg/q_i_reg[11]
+  -------------------------------------------------------------------
+                         required time                          2.921    <hidden>
+                         arrival time                          -2.338    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.583    <hidden>
+
+Slack (MET) :             0.585ns  (required time - arrival time)
+  Source:                 xorpressors[3].pipereg/q_i_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            upper[2].nodes[1].edge.node_reg/q_i_reg[4]/D
+                            (falling edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk fall@2.000ns - clk rise@0.000ns)
+  Data Path Delay:        1.365ns  (logic 0.779ns (57.080%)  route 0.586ns (42.920%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1120, unset)         0.973     0.973    xorpressors[3].pipereg/clk
+    SLICE_X38Y95         FDRE                                         r  xorpressors[3].pipereg/q_i_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y95         FDRE (Prop_fdre_C_Q)         0.478     1.451 r  xorpressors[3].pipereg/q_i_reg[2]/Q
+                         net (fo=1, routed)           0.586     2.037    xorpressors[3].pipereg/q_i_reg_n_0_[2]
+    SLICE_X37Y95         LUT2 (Prop_lut2_I0_O)        0.301     2.338 r  xorpressors[3].pipereg/q_i[4]_i_1__0/O
+                         net (fo=1, routed)           0.000     2.338    upper[2].nodes[1].edge.node_reg/q_i_reg[34]_0[4]
+    SLICE_X37Y95         FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk fall edge)        2.000     2.000 f  <hidden>
+                                                      0.000     2.000 f  clk
+                         net (fo=1120, unset)         0.924     2.924    upper[2].nodes[1].edge.node_reg/CLK
+    SLICE_X37Y95         FDRE                                         r  upper[2].nodes[1].edge.node_reg/q_i_reg[4]/C  (IS_INVERTED)
+                         clock pessimism              0.000     2.924    <hidden>
+                         clock uncertainty           -0.035     2.889    <hidden>
+    SLICE_X37Y95         FDRE (Setup_fdre_C_D)        0.034     2.923    upper[2].nodes[1].edge.node_reg/q_i_reg[4]
+  -------------------------------------------------------------------
+                         required time                          2.923    <hidden>
+                         arrival time                          -2.338    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.585    <hidden>
+
+
+
+

@@ -1,0 +1,13 @@
+==================== halu32 / xc7a100tcsg324-1 ====================
+Constrained period T : 2.154 ns (464.3 MHz)
+WNS (setup)          : -0.345 ns
+WHS (hold)           : -0.024 ns
+WHS reg->reg         : 0.096 ns
+Critical path        : clm_reg/q_i_reg[10]/C -> clm_res[10]
+  requirement 2.154 ns, slack -0.345 ns, data path 1.491 ns
+Min period P_min     : 2.499 ns
+fmax (paths)         : 400.2 MHz
+Cell min period      : 2.154 ns (DSP48E1/CLK)
+fmax (unit)          : 400.2 MHz
+=========================================================
+Re-timed at P_min    : WNS 0.000 ns
